@@ -38,6 +38,7 @@ jobs:
     outputs:
       example_list: ${{ steps.get-example-list-name.outputs.example-list }}
       example_hash: ${{ steps.get-example-list-name.outputs.example-hash }}
+      harbor_versions: ${{ steps.get-harbor-versions.outputs.harbor-versions }}
 
     steps:
       - name: Checkout
@@ -76,25 +77,31 @@ jobs:
           echo "example-hash=${EXAMPLE_HASH}" >> $GITHUB_OUTPUT
 
 
-      - name: Create Pending Status Check
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Prepare The Harbor Version List
+        id: get-harbor-versions
         run: |
-          gh api \
-            --method POST \
-            -H "Accept: application/vnd.github+json" \
-            /repos/${{ github.repository }}/statuses/${{ steps.checkout-pr.outputs.commit-sha }} \
-            -f state='pending' \
-            -f target_url='https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}' \
-            -f description='Running...' \
-            -f context="Uptest-${{ steps.get-example-list-name.outputs.example-hash }}"
+          eval $(make --no-print-directory build.vars)
+          : "${HARBOR_VERSION:?is not set in the Makefile of the PR branch, rebase the branch}"
+
+          # HARBOR_VERSION and the two Harbor minor releases before it
+          HARBOR_VERSIONS=$(jq -cn --arg current "${HARBOR_VERSION}" '($current | split(".") | map(tonumber)) as [$major, $minor] | [$current] + [range(1; 3) | "\($major).\($minor - .)"]')
+
+          echo "Harbor versions: ${HARBOR_VERSIONS}"
+          echo "harbor-versions=${HARBOR_VERSIONS}" >> $GITHUB_OUTPUT
 
   uptest:
     needs:
       - check-permissions
       - get-example-list
     if: ${{ (needs.check-permissions.outputs.permission == 'admin' || needs.check-permissions.outputs.permission == 'write') && github.event.issue.pull_request != null && contains(github.event.comment.body, '/test-examples')}}
+    name: uptest (Harbor ${{ matrix.harbor-version }})
     runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        harbor-version: ${{ fromJSON(needs.get-example-list.outputs.harbor_versions) }}
+    env:
+      HARBOR_VERSION: ${{ matrix.harbor-version }}
 
     steps:
       - name: Cleanup Disk
@@ -129,6 +136,21 @@ jobs:
           echo "commit-sha=$OUTPUT" >> $GITHUB_OUTPUT
 
 
+      - name: Create Pending Status Check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXAMPLE_HASH: ${{ needs.get-example-list.outputs.example_hash }}
+        run: |
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/statuses/${{ steps.checkout-pr.outputs.commit-sha }} \
+            -f state='pending' \
+            -f target_url='https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}' \
+            -f description='Running...' \
+            -f context="Uptest-${EXAMPLE_HASH}-harbor-${HARBOR_VERSION}"
+
+
       - name: Vendor Dependencies
         run: make vendor vendor.check
 
@@ -157,7 +179,7 @@ jobs:
             -f state='success' \
             -f target_url='https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}' \
             -f description='Passed' \
-            -f context="Uptest-${EXAMPLE_HASH}"
+            -f context="Uptest-${EXAMPLE_HASH}-harbor-${HARBOR_VERSION}"
 
 
       - name: Collect Cluster Dump
@@ -170,7 +192,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: controlplane-dump
+          name: controlplane-dump-harbor-${{ matrix.harbor-version }}
           path: ./_output/controlplane-dump
 
       - name: Cleanup
@@ -193,4 +215,4 @@ jobs:
             -f state='failure' \
             -f target_url='https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}' \
             -f description='Failed' \
-            -f context="Uptest-${EXAMPLE_HASH}"
+            -f context="Uptest-${EXAMPLE_HASH}-harbor-${HARBOR_VERSION}"

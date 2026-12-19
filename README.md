@@ -80,6 +80,12 @@ UPTEST_EXAMPLE_LIST="examples/namespaced/harbor/v1alpha1/registry.yaml" \
   make e2e
 ```
 
+The test installs Harbor from its Helm chart. `HARBOR_VERSION` selects the
+Harbor release: a minor release such as `2.15` installs its newest patch
+release, and the default is the minor release set in the [`Makefile`](Makefile).
+A `/test-examples` comment on a pull request runs the examples against that
+release and the two minor releases before it.
+
 Build the local provider package without running it:
 
 ```console
