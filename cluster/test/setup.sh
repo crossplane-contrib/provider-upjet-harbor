@@ -36,7 +36,7 @@ ${HELM} upgrade --install harbor harbor/harbor \
   --set harborAdminPassword=Harbor12345 \
   --set persistence.enabled=false \
   --wait \
-  --atomic \
+  --rollback-on-failure \
   --timeout "10m0s"
 
 echo "Creating Harbor provider credentials secret..."

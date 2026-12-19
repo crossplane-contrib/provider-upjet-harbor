@@ -100,6 +100,16 @@
       "depNameTemplate": "crossplane/cli"
     },
     {
+      // We want a PR to bump Helm versions used through make variables in
+      // the Makefile, taking it from the official Github repository releases.
+      "customType": "regex",
+      "description": "Bump Helm version in the Makefile",
+      "managerFilePatterns": ["/^Makefile$/"],
+      "matchStrings": ["HELM_VERSION \\??= (?<currentValue>.*?)\\n"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "helm/helm"
+    },
+    {
       // We want a PR to bump kubectl-validate versions used through make variables in
       // the Makefile, taking it from the official Github repository releases.
       "customType": "regex",

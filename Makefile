@@ -56,6 +56,7 @@ UPTEST_VERSION = v2.2.0
 CRDDIFF_VERSION = v0.12.1
 KUBECTL_VALIDATE_VERSION ?= v0.0.4
 CROSSPLANE_CLI_VERSION = v2.5.1
+HELM_VERSION = v4.3.3
 # for e2e testing
 CROSSPLANE_VERSION = 2.5.0
 # The Harbor release the e2e tests install: a minor release such as 2.16, which
