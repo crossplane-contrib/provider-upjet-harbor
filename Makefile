@@ -61,7 +61,8 @@ HELM_VERSION = v4.3.3
 CROSSPLANE_VERSION = 2.5.0
 # The Harbor release the e2e tests install: a minor release such as 2.16, which
 # selects its newest patch release, or an exact release such as 2.16.0. The e2e
-# workflow also tests against the two minor releases before it.
+# workflow also tests against the two minor releases before it. The README lists
+# the three releases in a table: update it when this value changes.
 HARBOR_VERSION ?= 2.16
 -include build/makelib/k8s_tools.mk
 
