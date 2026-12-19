@@ -48,6 +48,18 @@ see the upstream [Upjet generating-a-provider guide](https://github.com/crosspla
 For information about monitoring the Upjet runtime, see the
 [Upjet Monitoring Guide](https://github.com/crossplane/upjet/blob/main/docs/monitoring.md).
 
+## Tested Harbor releases
+
+The end-to-end tests run the provider against three Harbor minor releases: the
+one set as `HARBOR_VERSION` in the [`Makefile`](Makefile) and the two before
+it. Each run installs the newest patch release that has a Harbor Helm chart.
+
+| Harbor release | Harbor Helm chart |
+|----------------|-------------------|
+| 2.16           | 1.20              |
+| 2.15           | 1.19              |
+| 2.14           | 1.18              |
+
 ## Supply Chain Security
 
 Released images are signed and attested (SBOM, SLSA provenance) via keyless
@@ -84,7 +96,8 @@ The test installs Harbor from its Helm chart. `HARBOR_VERSION` selects the
 Harbor release: a minor release such as `2.15` installs its newest patch
 release, and the default is the minor release set in the [`Makefile`](Makefile).
 A `/test-examples` comment on a pull request runs the examples against that
-release and the two minor releases before it.
+release and the two minor releases before it, the
+[tested Harbor releases](#tested-harbor-releases).
 
 Build the local provider package without running it:
 
