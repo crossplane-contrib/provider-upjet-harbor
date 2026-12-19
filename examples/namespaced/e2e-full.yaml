@@ -265,6 +265,25 @@ spec:
     vendor: dragonfly
 
 ---
+apiVersion: harbor.m.crossplane.io/v1alpha1
+kind: Scanner
+metadata:
+  annotations:
+    meta.upbound.io/example-id: e2e-full
+  labels:
+    testing.upbound.io/example-name: main
+  name: main
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Trivy scanner adapter registered under a second name
+    name: trivy-external
+    # The Trivy adapter of the Harbor chart that cluster/test/setup.sh installs.
+    # Harbor requires a unique scanner URL and registers the adapter itself as
+    # http://harbor-trivy:8080, so the full service name is used here.
+    url: http://harbor-trivy.harbor.svc.cluster.local:8080
+
+---
 # -------------------------------------------------------------------
 # Project-scoped policies and members
 # -------------------------------------------------------------------
