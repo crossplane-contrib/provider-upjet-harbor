@@ -15,6 +15,18 @@
   "semanticCommits": "disabled",
   // All PRs should have a label
   "labels": ["automated", "renovate"],
+  "customDatasources": {
+    // The Harbor minor releases that a chart in the Harbor Helm repository
+    // installs. A Harbor release is published days to weeks before its chart,
+    // so the Github releases would offer a release the e2e tests can't install.
+    "harbor-chart-releases": {
+      "defaultRegistryUrlTemplate": "https://helm.goharbor.io/index.yaml",
+      "format": "yaml",
+      "transformTemplates": [
+        "{\"releases\": [$distinct(entries.harbor.appVersion.$match($, /^[0-9]+\\.[0-9]+/).match).{\"version\": $}]}"
+      ]
+    }
+  },
   "customManagers": [
     {
       // We want a PR to bump Go versions used through env variables in any Github
@@ -98,6 +110,27 @@
       "matchStrings": ["CROSSPLANE_CLI_VERSION \\??= (?<currentValue>.*?)\\n"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "crossplane/cli"
+    },
+    {
+      // We want a PR to bump Helm versions used through make variables in
+      // the Makefile, taking it from the official Github repository releases.
+      "customType": "regex",
+      "description": "Bump Helm version in the Makefile",
+      "managerFilePatterns": ["/^Makefile$/"],
+      "matchStrings": ["HELM_VERSION \\??= (?<currentValue>.*?)\\n"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "helm/helm"
+    },
+    {
+      // We want a PR to bump the Harbor minor release the e2e tests install,
+      // once a chart in the Harbor Helm repository installs a newer one.
+      "customType": "regex",
+      "description": "Bump Harbor version in the Makefile",
+      "managerFilePatterns": ["/^Makefile$/"],
+      "matchStrings": ["HARBOR_VERSION \\??= (?<currentValue>.*?)\\n"],
+      "datasourceTemplate": "custom.harbor-chart-releases",
+      "depNameTemplate": "harbor",
+      "versioningTemplate": "loose"
     },
     {
       // We want a PR to bump kubectl-validate versions used through make variables in

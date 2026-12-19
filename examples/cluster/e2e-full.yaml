@@ -1,11 +1,12 @@
 # Full end-to-end example that exercises every managed resource kind
-# exposed by provider-upjet-harbor (cluster-scoped API group) exactly once.
+# exposed by provider-upjet-harbor (cluster-scoped API group) exactly once, and
+# Project twice: the second Project is a proxy-cache project.
 #
 # Usage assumes a working ProviderConfig named "default" already exists
 #
 # Cross-resource references rely on the testing.upbound.io/example-name
-# label, so the single Project/Group/User/Registry below act as the
-# selector targets for downstream resources.
+# label, so the Project/Group/User/Registry labelled "main" below act as
+# the selector targets for downstream resources.
 
 ---
 # -------------------------------------------------------------------
@@ -412,3 +413,22 @@ spec:
     public: false
     vulnerabilityScanner: Trivy
     vulnerabilityScanning: true
+
+---
+
+# A proxy-cache project: registryId makes Harbor proxy the Registry above.
+apiVersion: harbor.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: e2e-full
+  labels:
+    testing.upbound.io/example-name: proxy-cache
+  name: proxy-cache
+spec:
+  forProvider:
+    name: proxy-cache
+    public: false
+    registryIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: main

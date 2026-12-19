@@ -56,8 +56,13 @@ UPTEST_VERSION = v2.2.0
 CRDDIFF_VERSION = v0.12.1
 KUBECTL_VALIDATE_VERSION ?= v0.0.4
 CROSSPLANE_CLI_VERSION = v2.5.1
+HELM_VERSION = v4.3.3
 # for e2e testing
 CROSSPLANE_VERSION = 2.5.0
+# The Harbor release the e2e tests install: a minor release such as 2.16, which
+# selects its newest patch release, or an exact release such as 2.16.0. The e2e
+# workflow also tests against the two minor releases before it.
+HARBOR_VERSION ?= 2.16
 -include build/makelib/k8s_tools.mk
 
 # ====================================================================================
@@ -194,7 +199,7 @@ CROSSPLANE_NAMESPACE = crossplane-system
 # - UPTEST_DATASOURCE_PATH (optional), please see https://github.com/crossplane/uptest#injecting-dynamic-values-and-datasource
 uptest: $(UPTEST) $(KUBECTL) $(CHAINSAW) $(CROSSPLANE_CLI)
 	@$(INFO) running automated tests
-	@KUBECTL=$(KUBECTL) HELM=$(HELM) CHAINSAW=$(CHAINSAW) CROSSPLANE_CLI=$(CROSSPLANE_CLI) CROSSPLANE_NAMESPACE=$(CROSSPLANE_NAMESPACE) $(UPTEST) e2e "${UPTEST_EXAMPLE_LIST}" --data-source="${UPTEST_DATASOURCE_PATH}" --setup-script=cluster/test/setup.sh --default-conditions="Test" || $(FAIL)
+	@KUBECTL=$(KUBECTL) HELM=$(HELM) CHAINSAW=$(CHAINSAW) CROSSPLANE_CLI=$(CROSSPLANE_CLI) CROSSPLANE_NAMESPACE=$(CROSSPLANE_NAMESPACE) HARBOR_VERSION=$(HARBOR_VERSION) $(UPTEST) e2e "${UPTEST_EXAMPLE_LIST}" --data-source="${UPTEST_DATASOURCE_PATH}" --setup-script=cluster/test/setup.sh --default-conditions="Test" || $(FAIL)
 	@$(OK) running automated tests
 
 local-deploy: build controlplane.up local.xpkg.deploy.provider.$(PROJECT_NAME)
@@ -204,6 +209,11 @@ local-deploy: build controlplane.up local.xpkg.deploy.provider.$(PROJECT_NAME)
 	@$(OK) running locally built provider
 
 e2e: local-deploy uptest
+
+e2e.buildvars:
+	@echo HARBOR_VERSION=$(HARBOR_VERSION)
+
+build.vars: e2e.buildvars
 
 crddiff: $(UPTEST)
 	@$(INFO) Checking breaking CRD schema changes
@@ -270,7 +280,7 @@ example-lint: $(KUBECTL_VALIDATE)
 	rm -rf "$$tmpdir"; \
 	[ "$$failed" -eq 0 ] && $(OK) linted example manifests || $(FAIL)
 
-.PHONY: cobertura submodules fallthrough run crds.clean example-lint
+.PHONY: cobertura submodules fallthrough run crds.clean example-lint e2e.buildvars
 
 # ====================================================================================
 # Special Targets
