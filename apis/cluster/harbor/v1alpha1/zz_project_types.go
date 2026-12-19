@@ -21,6 +21,9 @@ type ProjectInitParameters struct {
 	// 123", "CVE-145"] or ["CVE-123"]
 	CveAllowlist []*string `json:"cveAllowlist,omitempty" tf:"cve_allowlist,omitempty"`
 
+	// (Number) The time for expiration of the project CVE allowlist, in the form of seconds since epoch. This is an optional attribute, if it's not set the CVE allowlist does not expire. Only used when cve_allowlist is set.
+	CveAllowlistExpiresAt *int64 `json:"cveAllowlistExpiresAt,omitempty" tf:"cve_allowlist_expires_at,omitempty"`
+
 	// (String) Prevent deployment of images with vulnerability severity equal or higher than the specified value. Images must be scanned before this takes effect. Possible values: "critical", "high", "medium", "low", "none". (Default: null)
 	DeploymentSecurity *string `json:"deploymentSecurity,omitempty" tf:"deployment_security,omitempty"`
 
@@ -35,6 +38,12 @@ type ProjectInitParameters struct {
 
 	// (String) The name of the project that will be created in harbor.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// style matching with ** support) or "regex" (regular expression matching). Only applicable to proxy-cache projects configured with registry_id. Requires Harbor v2.16.0 or above. (Default: "doublestar")
+	ProxyCacheFilterKind *string `json:"proxyCacheFilterKind,omitempty" tf:"proxy_cache_filter_kind,omitempty"`
+
+	// cache project. Only repositories matching the pattern will be proxied. An empty pattern means allow all repositories. Interpreted using proxy_cache_filter_kind. Only applicable to proxy-cache projects configured with registry_id. Requires Harbor v2.16.0 or above. (Default: "")
+	ProxyCacheFilterPattern *string `json:"proxyCacheFilterPattern,omitempty" tf:"proxy_cache_filter_pattern,omitempty"`
 
 	// (Boolean) When enabled, serve images from the local cache when they have been removed from the upstream registry. (Default: false) Requires Harbor v2.15.1 or above.
 	ProxyCacheLocalOnNotFound *bool `json:"proxyCacheLocalOnNotFound,omitempty" tf:"proxy_cache_local_on_not_found,omitempty"`
@@ -76,6 +85,9 @@ type ProjectObservation struct {
 	// 123", "CVE-145"] or ["CVE-123"]
 	CveAllowlist []*string `json:"cveAllowlist,omitempty" tf:"cve_allowlist,omitempty"`
 
+	// (Number) The time for expiration of the project CVE allowlist, in the form of seconds since epoch. This is an optional attribute, if it's not set the CVE allowlist does not expire. Only used when cve_allowlist is set.
+	CveAllowlistExpiresAt *int64 `json:"cveAllowlistExpiresAt,omitempty" tf:"cve_allowlist_expires_at,omitempty"`
+
 	// (String) Prevent deployment of images with vulnerability severity equal or higher than the specified value. Images must be scanned before this takes effect. Possible values: "critical", "high", "medium", "low", "none". (Default: null)
 	DeploymentSecurity *string `json:"deploymentSecurity,omitempty" tf:"deployment_security,omitempty"`
 
@@ -96,6 +108,12 @@ type ProjectObservation struct {
 
 	// (Number) The project id of this resource.
 	ProjectID *int64 `json:"projectId,omitempty" tf:"project_id,omitempty"`
+
+	// style matching with ** support) or "regex" (regular expression matching). Only applicable to proxy-cache projects configured with registry_id. Requires Harbor v2.16.0 or above. (Default: "doublestar")
+	ProxyCacheFilterKind *string `json:"proxyCacheFilterKind,omitempty" tf:"proxy_cache_filter_kind,omitempty"`
+
+	// cache project. Only repositories matching the pattern will be proxied. An empty pattern means allow all repositories. Interpreted using proxy_cache_filter_kind. Only applicable to proxy-cache projects configured with registry_id. Requires Harbor v2.16.0 or above. (Default: "")
+	ProxyCacheFilterPattern *string `json:"proxyCacheFilterPattern,omitempty" tf:"proxy_cache_filter_pattern,omitempty"`
 
 	// (Boolean) When enabled, serve images from the local cache when they have been removed from the upstream registry. (Default: false) Requires Harbor v2.15.1 or above.
 	ProxyCacheLocalOnNotFound *bool `json:"proxyCacheLocalOnNotFound,omitempty" tf:"proxy_cache_local_on_not_found,omitempty"`
@@ -129,6 +147,10 @@ type ProjectParameters struct {
 	// +kubebuilder:validation:Optional
 	CveAllowlist []*string `json:"cveAllowlist,omitempty" tf:"cve_allowlist,omitempty"`
 
+	// (Number) The time for expiration of the project CVE allowlist, in the form of seconds since epoch. This is an optional attribute, if it's not set the CVE allowlist does not expire. Only used when cve_allowlist is set.
+	// +kubebuilder:validation:Optional
+	CveAllowlistExpiresAt *int64 `json:"cveAllowlistExpiresAt,omitempty" tf:"cve_allowlist_expires_at,omitempty"`
+
 	// (String) Prevent deployment of images with vulnerability severity equal or higher than the specified value. Images must be scanned before this takes effect. Possible values: "critical", "high", "medium", "low", "none". (Default: null)
 	// +kubebuilder:validation:Optional
 	DeploymentSecurity *string `json:"deploymentSecurity,omitempty" tf:"deployment_security,omitempty"`
@@ -148,6 +170,14 @@ type ProjectParameters struct {
 	// (String) The name of the project that will be created in harbor.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// style matching with ** support) or "regex" (regular expression matching). Only applicable to proxy-cache projects configured with registry_id. Requires Harbor v2.16.0 or above. (Default: "doublestar")
+	// +kubebuilder:validation:Optional
+	ProxyCacheFilterKind *string `json:"proxyCacheFilterKind,omitempty" tf:"proxy_cache_filter_kind,omitempty"`
+
+	// cache project. Only repositories matching the pattern will be proxied. An empty pattern means allow all repositories. Interpreted using proxy_cache_filter_kind. Only applicable to proxy-cache projects configured with registry_id. Requires Harbor v2.16.0 or above. (Default: "")
+	// +kubebuilder:validation:Optional
+	ProxyCacheFilterPattern *string `json:"proxyCacheFilterPattern,omitempty" tf:"proxy_cache_filter_pattern,omitempty"`
 
 	// (Boolean) When enabled, serve images from the local cache when they have been removed from the upstream registry. (Default: false) Requires Harbor v2.15.1 or above.
 	// +kubebuilder:validation:Optional

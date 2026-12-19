@@ -1,0 +1,13 @@
+apiVersion: harbor.crossplane.io/v1alpha1
+kind: Scanner
+metadata:
+  annotations:
+    meta.upbound.io/example-id: harbor/v1alpha1/scanner
+  labels:
+    testing.upbound.io/example-name: main
+  name: main
+spec:
+  forProvider:
+    description: Trivy scanner adapter running outside of Harbor
+    name: trivy-external
+    url: http://harbor-scanner-trivy:8080

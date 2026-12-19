@@ -22,6 +22,9 @@ func (tr *Registry) Hub() {}
 func (tr *Replication) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *Scanner) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Tasks) Hub() {}
 
 // Hub marks this type as a conversion hub.

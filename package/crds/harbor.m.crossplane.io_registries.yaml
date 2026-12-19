@@ -64,7 +64,8 @@ spec:
                     type: string
                   accessSecretSecretRef:
                     description: (String, Sensitive) The password / access key / token
-                      for the external container register.
+                      for the external container register. Conflicts with access_secret_wo
+                      and access_secret_wo_version.
                     properties:
                       key:
                         type: string
@@ -118,7 +119,8 @@ spec:
                     type: string
                   accessSecretSecretRef:
                     description: (String, Sensitive) The password / access key / token
-                      for the external container register.
+                      for the external container register. Conflicts with access_secret_wo
+                      and access_secret_wo_version.
                     properties:
                       key:
                         type: string
@@ -233,6 +235,11 @@ spec:
                     description: (String) The username / access ID for the external
                       container register.
                     type: string
+                  accessSecretWoVersion:
+                    description: only access secret updates. Must be used together
+                      with access_secret_wo.
+                    format: int64
+                    type: integer
                   caCertificate:
                     description: |-
                       encoded CA certificate trusting the registry custom-signed certificate.

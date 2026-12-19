@@ -82,6 +82,13 @@ spec:
                     items:
                       type: string
                     type: array
+                  cveAllowlistExpiresAt:
+                    description: (Number) The time for expiration of the project CVE
+                      allowlist, in the form of seconds since epoch. This is an optional
+                      attribute, if it's not set the CVE allowlist does not expire.
+                      Only used when cve_allowlist is set.
+                    format: int64
+                    type: integer
                   deploymentSecurity:
                     description: '(String) Prevent deployment of images with vulnerability
                       severity equal or higher than the specified value. Images must
@@ -105,6 +112,19 @@ spec:
                   name:
                     description: (String) The name of the project that will be created
                       in harbor.
+                    type: string
+                  proxyCacheFilterKind:
+                    description: 'style matching with ** support) or "regex" (regular
+                      expression matching). Only applicable to proxy-cache projects
+                      configured with registry_id. Requires Harbor v2.16.0 or above.
+                      (Default: "doublestar")'
+                    type: string
+                  proxyCacheFilterPattern:
+                    description: 'cache project. Only repositories matching the pattern
+                      will be proxied. An empty pattern means allow all repositories.
+                      Interpreted using proxy_cache_filter_kind. Only applicable to
+                      proxy-cache projects configured with registry_id. Requires Harbor
+                      v2.16.0 or above. (Default: "")'
                     type: string
                   proxyCacheLocalOnNotFound:
                     description: '(Boolean) When enabled, serve images from the local
@@ -235,6 +255,13 @@ spec:
                     items:
                       type: string
                     type: array
+                  cveAllowlistExpiresAt:
+                    description: (Number) The time for expiration of the project CVE
+                      allowlist, in the form of seconds since epoch. This is an optional
+                      attribute, if it's not set the CVE allowlist does not expire.
+                      Only used when cve_allowlist is set.
+                    format: int64
+                    type: integer
                   deploymentSecurity:
                     description: '(String) Prevent deployment of images with vulnerability
                       severity equal or higher than the specified value. Images must
@@ -258,6 +285,19 @@ spec:
                   name:
                     description: (String) The name of the project that will be created
                       in harbor.
+                    type: string
+                  proxyCacheFilterKind:
+                    description: 'style matching with ** support) or "regex" (regular
+                      expression matching). Only applicable to proxy-cache projects
+                      configured with registry_id. Requires Harbor v2.16.0 or above.
+                      (Default: "doublestar")'
+                    type: string
+                  proxyCacheFilterPattern:
+                    description: 'cache project. Only repositories matching the pattern
+                      will be proxied. An empty pattern means allow all repositories.
+                      Interpreted using proxy_cache_filter_kind. Only applicable to
+                      proxy-cache projects configured with registry_id. Requires Harbor
+                      v2.16.0 or above. (Default: "")'
                     type: string
                   proxyCacheLocalOnNotFound:
                     description: '(Boolean) When enabled, serve images from the local
@@ -471,6 +511,13 @@ spec:
                     items:
                       type: string
                     type: array
+                  cveAllowlistExpiresAt:
+                    description: (Number) The time for expiration of the project CVE
+                      allowlist, in the form of seconds since epoch. This is an optional
+                      attribute, if it's not set the CVE allowlist does not expire.
+                      Only used when cve_allowlist is set.
+                    format: int64
+                    type: integer
                   deploymentSecurity:
                     description: '(String) Prevent deployment of images with vulnerability
                       severity equal or higher than the specified value. Images must
@@ -502,6 +549,19 @@ spec:
                     description: (Number) The project id of this resource.
                     format: int64
                     type: integer
+                  proxyCacheFilterKind:
+                    description: 'style matching with ** support) or "regex" (regular
+                      expression matching). Only applicable to proxy-cache projects
+                      configured with registry_id. Requires Harbor v2.16.0 or above.
+                      (Default: "doublestar")'
+                    type: string
+                  proxyCacheFilterPattern:
+                    description: 'cache project. Only repositories matching the pattern
+                      will be proxied. An empty pattern means allow all repositories.
+                      Interpreted using proxy_cache_filter_kind. Only applicable to
+                      proxy-cache projects configured with registry_id. Requires Harbor
+                      v2.16.0 or above. (Default: "")'
+                    type: string
                   proxyCacheLocalOnNotFound:
                     description: '(Boolean) When enabled, serve images from the local
                       cache when they have been removed from the upstream registry.

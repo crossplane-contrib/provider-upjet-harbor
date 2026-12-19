@@ -18,6 +18,7 @@ import (
 	project "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/harbor/project"
 	registry "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/harbor/registry"
 	replication "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/harbor/replication"
+	scanner "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/harbor/scanner"
 	tasks "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/harbor/tasks"
 	user "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/harbor/user"
 	tagrule "github.com/crossplane-contrib/provider-upjet-harbor/internal/controller/cluster/immutable/tagrule"
@@ -45,6 +46,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		project.Setup,
 		registry.Setup,
 		replication.Setup,
+		scanner.Setup,
 		tasks.Setup,
 		user.Setup,
 		tagrule.Setup,
@@ -78,6 +80,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		project.SetupGated,
 		registry.SetupGated,
 		replication.SetupGated,
+		scanner.SetupGated,
 		tasks.SetupGated,
 		user.SetupGated,
 		tagrule.SetupGated,
@@ -110,6 +113,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		project.SetupWebhookWithManager,
 		registry.SetupWebhookWithManager,
 		replication.SetupWebhookWithManager,
+		scanner.SetupWebhookWithManager,
 		tasks.SetupWebhookWithManager,
 		user.SetupWebhookWithManager,
 		tagrule.SetupWebhookWithManager,

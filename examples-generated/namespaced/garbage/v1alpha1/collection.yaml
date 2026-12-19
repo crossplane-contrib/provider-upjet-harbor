@@ -9,6 +9,7 @@ metadata:
   namespace: crossplane-system
 spec:
   forProvider:
+    deleteTag: true
     deleteUntagged: true
     schedule: Daily
     workers: 1

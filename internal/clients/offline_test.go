@@ -209,6 +209,7 @@ func TestOfflineDiff(t *testing.T) {
 					"auto_sbom_generation":           valFalse,
 					"proxy_speed_kb":                 "-1",
 					"proxy_cache_local_on_not_found": valFalse,
+					"proxy_cache_filter_kind":        "doublestar",
 				},
 			},
 			config: map[string]any{"name": "main", "public": true},

@@ -132,6 +132,7 @@ status:
     autoSbomGeneration: false
     proxySpeedKb: -1
     proxyCacheLocalOnNotFound: false
+    proxyCacheFilterKind: doublestar
 `
 	// A robot Account lives in a short group under the root group, the other
 	// shape a Harbor kind's API group takes.
