@@ -23,6 +23,7 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"harbor_user":                   config.IdentifierFromProvider,
 	"harbor_group":                  config.IdentifierFromProvider,
 	"harbor_registry":               config.IdentifierFromProvider,
+	"harbor_scanner":                config.IdentifierFromProvider,
 	"harbor_replication":            config.IdentifierFromProvider,
 	"harbor_retention_policy":       config.IdentifierFromProvider,
 	"harbor_garbage_collection":     config.IdentifierFromProvider,

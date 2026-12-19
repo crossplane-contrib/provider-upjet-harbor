@@ -15,6 +15,9 @@ import (
 
 type CollectionInitParameters struct {
 
+	// (Boolean) Delete the manifests of removed artifacts through the registry API, so that their tags leave the storage backend. This is the "delete tags" option of the Harbor garbage collection page. Harbor stores false when it is not sent.
+	DeleteTag *bool `json:"deleteTag,omitempty" tf:"delete_tag,omitempty"`
+
 	// (Boolean) Allow garbage collection on untagged artifacts.
 	DeleteUntagged *bool `json:"deleteUntagged,omitempty" tf:"delete_untagged,omitempty"`
 
@@ -26,6 +29,9 @@ type CollectionInitParameters struct {
 }
 
 type CollectionObservation struct {
+
+	// (Boolean) Delete the manifests of removed artifacts through the registry API, so that their tags leave the storage backend. This is the "delete tags" option of the Harbor garbage collection page. Harbor stores false when it is not sent.
+	DeleteTag *bool `json:"deleteTag,omitempty" tf:"delete_tag,omitempty"`
 
 	// (Boolean) Allow garbage collection on untagged artifacts.
 	DeleteUntagged *bool `json:"deleteUntagged,omitempty" tf:"delete_untagged,omitempty"`
@@ -41,6 +47,10 @@ type CollectionObservation struct {
 }
 
 type CollectionParameters struct {
+
+	// (Boolean) Delete the manifests of removed artifacts through the registry API, so that their tags leave the storage backend. This is the "delete tags" option of the Harbor garbage collection page. Harbor stores false when it is not sent.
+	// +kubebuilder:validation:Optional
+	DeleteTag *bool `json:"deleteTag,omitempty" tf:"delete_tag,omitempty"`
 
 	// (Boolean) Allow garbage collection on untagged artifacts.
 	// +kubebuilder:validation:Optional

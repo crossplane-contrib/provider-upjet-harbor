@@ -10,7 +10,7 @@ import (
 )
 
 // Configure adds Harbor core resource configurations
-// (group, label, project, registry, replication, tasks, user).
+// (group, label, project, registry, replication, scanner, tasks, user).
 func Configure(p *ujconfig.Provider) {
 	// harbor_registry: override registry_id from int to string so the CRD
 	// field is *string and ExtractParamPath returns a usable value.
@@ -25,6 +25,21 @@ func Configure(p *ujconfig.Provider) {
 		// the error). Re-derive the value from d.Id() ("/registries/<id>")
 		// so it lands in state and propagates to status.atProvider.registryId.
 		converters.WrapReadDeriveStringID(r.TerraformResource, "registry_id")
+
+		// _wo fields stay in the runtime schema because upstream Create and
+		// Update read them from the raw config, and move to status because
+		// accessSecretSecretRef already keeps the secret out of the spec.
+		r.TerraformResource.Schema["access_secret_wo"].RequiredWith = nil
+		r.TerraformResource.Schema["access_secret_wo_version"].RequiredWith = nil
+		ujconfig.MoveToStatus(r.TerraformResource, "access_secret_wo", "access_secret_wo_version")
+	})
+
+	// harbor_scanner: the _wo fields get the same treatment as harbor_registry's.
+	p.AddResourceConfigurator("harbor_scanner", func(r *ujconfig.Resource) {
+		r.TerraformResource.Schema["access_credential_wo"].Sensitive = true
+		r.TerraformResource.Schema["access_credential_wo"].RequiredWith = nil
+		r.TerraformResource.Schema["access_credential_wo_version"].RequiredWith = nil
+		ujconfig.MoveToStatus(r.TerraformResource, "access_credential_wo", "access_credential_wo_version")
 	})
 
 	// Project and Replication: leave the registry_id schema untouched (TypeInt). The

@@ -17,6 +17,7 @@
 "harbor_replication",
 "harbor_retention_policy",
 "harbor_robot_account",
+"harbor_scanner",
 "harbor_tasks",
 "harbor_user"
 ]

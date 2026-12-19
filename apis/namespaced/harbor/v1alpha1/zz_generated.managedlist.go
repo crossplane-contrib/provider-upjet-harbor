@@ -53,6 +53,15 @@ func (l *ReplicationList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ScannerList.
+func (l *ScannerList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this TasksList.
 func (l *TasksList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

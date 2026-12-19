@@ -18,7 +18,7 @@ type RegistryInitParameters struct {
 	// (String) The username / access ID for the external container register.
 	AccessID *string `json:"accessId,omitempty" tf:"access_id,omitempty"`
 
-	// (String, Sensitive) The password / access key / token for the external container register.
+	// (String, Sensitive) The password / access key / token for the external container register. Conflicts with access_secret_wo and access_secret_wo_version.
 	AccessSecretSecretRef *v2.LocalSecretKeySelector `json:"accessSecretSecretRef,omitempty" tf:"-"`
 
 	// encoded CA certificate trusting the registry custom-signed certificate.
@@ -45,6 +45,9 @@ type RegistryObservation struct {
 
 	// (String) The username / access ID for the external container register.
 	AccessID *string `json:"accessId,omitempty" tf:"access_id,omitempty"`
+
+	// only access secret updates. Must be used together with access_secret_wo.
+	AccessSecretWoVersion *int64 `json:"accessSecretWoVersion,omitempty" tf:"access_secret_wo_version,omitempty"`
 
 	// encoded CA certificate trusting the registry custom-signed certificate.
 	// (ignored in <2.15.0)
@@ -81,7 +84,7 @@ type RegistryParameters struct {
 	// +kubebuilder:validation:Optional
 	AccessID *string `json:"accessId,omitempty" tf:"access_id,omitempty"`
 
-	// (String, Sensitive) The password / access key / token for the external container register.
+	// (String, Sensitive) The password / access key / token for the external container register. Conflicts with access_secret_wo and access_secret_wo_version.
 	// +kubebuilder:validation:Optional
 	AccessSecretSecretRef *v2.LocalSecretKeySelector `json:"accessSecretSecretRef,omitempty" tf:"-"`
 

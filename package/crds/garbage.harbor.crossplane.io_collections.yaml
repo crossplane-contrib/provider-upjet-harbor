@@ -72,6 +72,12 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  deleteTag:
+                    description: (Boolean) Delete the manifests of removed artifacts
+                      through the registry API, so that their tags leave the storage
+                      backend. This is the "delete tags" option of the Harbor garbage
+                      collection page. Harbor stores false when it is not sent.
+                    type: boolean
                   deleteUntagged:
                     description: (Boolean) Allow garbage collection on untagged artifacts.
                     type: boolean
@@ -101,6 +107,12 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  deleteTag:
+                    description: (Boolean) Delete the manifests of removed artifacts
+                      through the registry API, so that their tags leave the storage
+                      backend. This is the "delete tags" option of the Harbor garbage
+                      collection page. Harbor stores false when it is not sent.
+                    type: boolean
                   deleteUntagged:
                     description: (Boolean) Allow garbage collection on untagged artifacts.
                     type: boolean
@@ -213,6 +225,12 @@ spec:
             properties:
               atProvider:
                 properties:
+                  deleteTag:
+                    description: (Boolean) Delete the manifests of removed artifacts
+                      through the registry API, so that their tags leave the storage
+                      backend. This is the "delete tags" option of the Harbor garbage
+                      collection page. Harbor stores false when it is not sent.
+                    type: boolean
                   deleteUntagged:
                     description: (Boolean) Allow garbage collection on untagged artifacts.
                     type: boolean

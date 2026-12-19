@@ -8,6 +8,7 @@ metadata:
   name: main
 spec:
   forProvider:
+    deleteTag: true
     deleteUntagged: true
     schedule: Daily
     workers: 1
