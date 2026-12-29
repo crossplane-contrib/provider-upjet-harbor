@@ -9,7 +9,7 @@ The Crossplane provider-upjet-harbor project follows the standard Crossplane sup
 If you discover a security vulnerability in this project, please report it responsibly by following these steps:
 
 1. **Do not create a public issue** - This could expose the vulnerability before a fix is available
-2. **Email the security team** at security@crossplane.io with:
+2. **Report it privately**, either on GitHub with [Report a vulnerability](https://github.com/crossplane-contrib/provider-upjet-harbor/security/advisories/new) or by email to the Crossplane security team at crossplane-security@lists.cncf.io, with:
    - A subject line indicating this is a security report
    - A detailed description of the vulnerability
    - Steps to reproduce the issue
@@ -27,8 +27,8 @@ If you discover a security vulnerability in this project, please report it respo
 ## Security Contact
 
 For security-related inquiries, contact:
-- Email: security@crossplane.io
-- GitHub: https://github.com/crossplane-contrib/provider-upjet-harbor/security/advisories
+- Email: crossplane-security@lists.cncf.io
+- GitHub: https://github.com/crossplane-contrib/provider-upjet-harbor/security/advisories/new
 
 ## Disclosure Policy
 
